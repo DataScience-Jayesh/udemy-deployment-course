@@ -7,6 +7,7 @@ app = Flask(__name__)
 client = bigquery.Client()
 
 @app.route('/')
+
 def main(big_query_client=client):
     table_id = "deployment-course.test_schema.us_states"
     job_config = bigquery.LoadJobConfig(
@@ -27,4 +28,5 @@ def main(big_query_client=client):
     return {"data": destination_table.num_rows - 10}
 
 if __name__ == "__main__":
+
     app.run(debug=True, host="0.0.0.0", port=int(os.environ.get("PORT", 5052)))
